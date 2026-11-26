@@ -1,5 +1,5 @@
-// Pega aquí la URL de tu implementación de Google Apps Script
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbysDouPp0o28XaR0ils37R-1wm9j7H3A2wCgIYDoFZ_Ng2bBrWvZNcYuYEnOEEo9SorYg/exec";
+// Pega aquí tu URL terminada en /exec
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx15Z9pdpwY2NEQbL7Ofy96jreQjs5AlBGFNmSnZrbExV36LnWHx6kn_IPJGmMQKQcC/exec";
 
 document.addEventListener("DOMContentLoaded", () => {
   // Menú móvil
@@ -60,22 +60,18 @@ document.addEventListener("DOMContentLoaded", () => {
       submitBtn.disabled = true;
       submitBtn.textContent = "ENVIANDO INFORMACIÓN...";
 
-      const payload = {
-        nombre,
-        email,
-        whatsapp,
-        pais,
-        tipo_consultoria: tipoConsultoria
-      };
+      const formData = new URLSearchParams();
+      formData.append("nombre", nombre);
+      formData.append("email", email);
+      formData.append("whatsapp", whatsapp);
+      formData.append("pais", pais);
+      formData.append("tipo_consultoria", tipoConsultoria);
 
       try {
         await fetch(GOOGLE_SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(payload)
+          body: formData
         });
 
         formFeedback.textContent =
