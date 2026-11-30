@@ -52,20 +52,30 @@
   <main>
     <!-- HERO | PRIMERA PANTALLA -->
     <section class="hero" id="inicio">
-      <div class="container hero-content">
-        <span class="badge">Consultoría personalizada para parejas</span>
-        <h1>¿Y si estar en pareja no significa dejar de ser tú?</h1>
-        <p class="hero-lead">
-          Te enseñaron que amar es ceder, adaptarse y construir una vida alrededor de otra persona.
-          Pero ¿qué pasa cuando olvidas tu propia individualidad intentando hacer funcionar una relación?
-        </p>
-        <p class="hero-sub">
-          <strong>El método RESETEA Y CONECTA</strong> propone una manera diferente de entender los vínculos.
-          Un método creado por <strong>Jimena Jhulia</strong>, basado en 18 años de experiencia.
-        </p>
-        <div class="hero-actions">
-          <a href="#metodo" class="btn btn-primary">QUIERO CONOCER EL MÉTODO</a>
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <span class="badge">Consultoría personalizada para parejas</span>
+          <h1>¿Y si estar en pareja no significa dejar de ser tú?</h1>
+          <p class="hero-lead">
+            Te enseñaron que amar es ceder, adaptarse y construir una vida alrededor de otra persona.
+            Pero ¿qué pasa cuando olvidas tu propia individualidad intentando hacer funcionar una relación?
+          </p>
+          <p class="hero-sub">
+            <strong>El método RESETEA Y CONECTA</strong> propone una manera diferente de entender los vínculos.
+            Un método creado por <strong>Jimena Jhulia</strong>, basado en 18 años de experiencia.
+          </p>
+          <div class="hero-actions">
+            <a href="#formulario" class="btn btn-primary">QUIERO CONOCER EL MÉTODO</a>
+          </div>
         </div>
+
+        <figure class="hero-visual">
+          <img
+            src="assets/sentada.png"
+            alt="Una mujer conversa con una profesional en un espacio de consulta"
+          />
+          <figcaption>Un espacio de escucha y encuentro</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -188,30 +198,19 @@
             <span class="eyebrow">Da el primer paso</span>
             <h2>¿Quieres conocer si este método es para ti?</h2>
             <p>
-              Déjanos tus datos y podremos conversar sobre tu situación y explicarte cómo funciona <strong>El método RESETEA Y CONECTA</strong>.
+              Déjanos tus datos y agendemos una reunión para conversar sobre tu situación y explicarte cómo funciona <strong>El método RESETEA Y CONECTA</strong>.
             </p>
           </div>
 
           <form id="leadForm" novalidate>
-            <div class="form-group">
-              <label for="nombre">Nombre completo *</label>
-              <input
-                type="text"
-                id="nombre"
-                name="nombre"
-                placeholder="Ej. María Fernanda López"
-                required
-              />
-            </div>
-
             <div class="form-row">
               <div class="form-group">
-                <label for="email">Correo electrónico *</label>
+                <label for="nombre">Nombre completo *</label>
                 <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  placeholder="tucorreo@ejemplo.com"
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  placeholder="Ej. María Fernanda López"
                   required
                 />
               </div>
@@ -228,30 +227,8 @@
               </div>
             </div>
 
-            <div class="form-row">
-              <div class="form-group">
-                <label for="pais">¿Desde qué país nos contactas? *</label>
-                <input
-                  type="text"
-                  id="pais"
-                  name="pais"
-                  placeholder="Ej. Ecuador, México, Colombia, España..."
-                  required
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="tipo_consultoria">¿Estás buscando una consultoría individual o para pareja? *</label>
-                <select id="tipo_consultoria" name="tipo_consultoria" required>
-                  <option value="" disabled selected>Selecciona una opción</option>
-                  <option value="Consultoría individual">Consultoría individual</option>
-                  <option value="Consultoría para pareja">Consultoría para pareja</option>
-                </select>
-              </div>
-            </div>
-
             <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
-              QUIERO RECIBIR INFORMACIÓN
+              QUIERO AGENDAR UNA REUNIÓN
             </button>
 
             <p class="privacy-note">
@@ -273,9 +250,7 @@
           Conoce <strong>El método RESETEA Y CONECTA</strong>.
         </p>
         <a
-          href="https://api.whatsapp.com/send?phone=593996943709&text=Hola%2C%20escribo%20desde%20la%20p%C3%A1gina%20web%201800-emociones%2C"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="#formulario"
           class="btn btn-light btn-lg"
         >
           CONVERSAR CON JIMENA

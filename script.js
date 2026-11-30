@@ -1,5 +1,6 @@
 // Pega aquí tu URL terminada en /exec
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx15Z9pdpwY2NEQbL7Ofy96jreQjs5AlBGFNmSnZrbExV36LnWHx6kn_IPJGmMQKQcC/exec";
+const CALENDAR_URL = "https://cal.com/jimena-jhulia-z8cnsx/30min?month=2026-12&date=2026-12-03";
 
 document.addEventListener("DOMContentLoaded", () => {
   // Menú móvil
@@ -33,20 +34,10 @@ document.addEventListener("DOMContentLoaded", () => {
       formFeedback.textContent = "";
 
       const nombre = document.getElementById("nombre").value.trim();
-      const email = document.getElementById("email").value.trim();
       const whatsapp = document.getElementById("whatsapp").value.trim();
-      const pais = document.getElementById("pais").value.trim();
-      const tipoConsultoria = document.getElementById("tipo_consultoria").value;
 
-      if (!nombre || !email || !whatsapp || !pais || !tipoConsultoria) {
+      if (!nombre || !whatsapp) {
         formFeedback.textContent = "Por favor, completa todos los campos obligatorios antes de enviar.";
-        formFeedback.classList.add("error");
-        return;
-      }
-
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email)) {
-        formFeedback.textContent = "Por favor, ingresa un correo electrónico válido.";
         formFeedback.classList.add("error");
         return;
       }
@@ -58,14 +49,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = "ENVIANDO INFORMACIÓN...";
+      submitBtn.textContent = "ENVIANDO Y REDIRIGIENDO...";
 
       const formData = new URLSearchParams();
       formData.append("nombre", nombre);
-      formData.append("email", email);
       formData.append("whatsapp", whatsapp);
-      formData.append("pais", pais);
-      formData.append("tipo_consultoria", tipoConsultoria);
 
       try {
         await fetch(GOOGLE_SCRIPT_URL, {
@@ -75,16 +63,16 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         formFeedback.textContent =
-          "¡Gracias! Hemos recibido tus datos correctamente. Muy pronto nos pondremos en contacto contigo.";
+          "¡Listo! Te llevamos al calendario para agendar tu sesión.";
         formFeedback.classList.add("success");
-        leadForm.reset();
+        window.location.assign(CALENDAR_URL);
       } catch (error) {
         formFeedback.textContent =
           "Ocurrió un problema al enviar tus datos. Por favor, inténtalo nuevamente o escríbenos por WhatsApp.";
         formFeedback.classList.add("error");
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "QUIERO RECIBIR INFORMACIÓN";
+        submitBtn.textContent = "ENVIAR Y AGENDAR";
       }
     });
   }
